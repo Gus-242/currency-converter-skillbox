@@ -33,8 +33,12 @@ _tk.Text = _Dummy
 _ttk = types.ModuleType("tkinter.ttk")
 for _name in ("Label", "Entry", "Button", "Combobox", "Separator"):
     setattr(_ttk, _name, _Dummy)
+_messagebox = types.ModuleType("tkinter.messagebox")
+for _name in ("showinfo", "showwarning", "showerror", "askyesno"):
+    setattr(_messagebox, _name, lambda *a, **k: None)
 sys.modules["tkinter"] = _tk
 sys.modules["tkinter.ttk"] = _ttk
+sys.modules["tkinter.messagebox"] = _messagebox
 
 import db
 import main
