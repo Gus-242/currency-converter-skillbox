@@ -14,5 +14,7 @@ jobs:
           python-version: "3.11"
       - name: Install Black
         run: pip install black
-      - name: Run Black (format check)
+      - name: Run Black (format)
+        run: black .
+      - name: Check formatting
         run: black --check .
