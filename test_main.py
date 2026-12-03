@@ -66,7 +66,7 @@ class TestCalculateLoan(unittest.TestCase):
         app.calculate_loan()
         text = app.monthly_label.configure.call_args.kwargs["text"]
         # аннуитет: 120000 * 0.01 * 1.01^12 / (1.01^12 - 1) = 10661.89 руб.
-        self.assertIn("10661", text)
+        self.assertIn("10,661.85", text)
 
     def test_calculate_loan_invalid_loan_amount(self):
         app = make_app(loan="0")
